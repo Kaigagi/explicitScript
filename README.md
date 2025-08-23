@@ -12,10 +12,18 @@ DIV          /
 AND          &&
 OR           ||
 NOT          !
+LPAREN       (
+RPAREN       )
+LBRACE       {
+RBRACE       }
 END          end of input
 
 Grammar Rule: Precedence Style to avoid left recursion in recursive descent
 stat --> declar | if_stat | prin_stat
+declar → "declare" IDENTIFIER ("=" expr)? ";"
+if_stat → "if" "(" expr ")" block ("else" block)?
+prin_stat → "print" "(" expr ")" ";"
+block → "{" { stat }* "}"
 
 expr           → or_expr
 
