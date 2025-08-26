@@ -24,6 +24,7 @@ declar → "declare" IDENTIFIER ("=" expr)? ";"
 if_stat → "if" "(" expr ")" block ("else" block)?
 prin_stat → "print" "(" expr ")" ";"
 block → "{" { stat }* "}"
+identifier --> string
 
 expr           → or_expr
 

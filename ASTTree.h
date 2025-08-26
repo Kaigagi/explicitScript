@@ -1,16 +1,16 @@
+#include <iostream>
+#include <vector>
+#include "ASTNode.h"
+
 class ASTTree
 {
 private:
-    /* data */
+    ASTNode head;
 public:
     ASTTree(/* args */);
-    ~ASTTree();
 };
 
 ASTTree::ASTTree(/* args */)
 {
 }
 
-ASTTree::~ASTTree()
-{
-}
