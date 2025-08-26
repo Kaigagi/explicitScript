@@ -1,3 +1,17 @@
 {
-    "C_Cpp.default.compilerPath": "d:\\Visual Studio\\IDE\\VC\\Tools\\MSVC\\14.42.34433\\bin\\Hostx64\\x64\\cl.exe"
+    "C_Cpp.default.compilerPath": "d:\\Visual Studio\\IDE\\VC\\Tools\\MSVC\\14.42.34433\\bin\\Hostx64\\x64\\cl.exe",
+    "files.associations": {
+        "xstring": "cpp",
+        "iostream": "cpp",
+        "ostream": "cpp"
+    },
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/*.obj": true,
+        "**/*.pdb": true,
+    }
 }

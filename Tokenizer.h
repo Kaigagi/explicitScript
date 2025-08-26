@@ -1,34 +1,35 @@
+#pragma once
+#include <iostream>
+#include <vector>
+#include <sstream>
+#include <string>
+using namespace std;
+
+enum class TokenType{
+    DECLARE,
+    AS,
+    TYPE,
+    STRING
+};
+
+//Token is similar to a linked list for unlimited size 
 class Token
 {
 private:
-    Token next;
+    TokenType type;
 public:
-    Token(/* args */);
-    ~Token();
+    Token(TokenType type);
+    string tokenTypeToString();
 };
-
-Token::Token(/* args */)
-{
-}
-
-Token::~Token()
-{
-}
-
 
 class Tokenizer
 {
 private:
     /* data */
 public:
-    Tokenizer(/* args */);
-    ~Tokenizer();
+    vector<Token*> tokenize(string input);
+    void printTokens(vector<Token*> tokens);
 };
 
-Tokenizer::Tokenizer(/* args */)
-{
-}
 
-Tokenizer::~Tokenizer()
-{
-}
+
