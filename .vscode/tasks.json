@@ -8,8 +8,9 @@
                 "/Zi",
                 "/EHsc",
                 "/nologo",
-                "/Fe${fileDirname}\\${fileBasenameNoExtension}.exe",
-                "${file}"
+                "/Fe${fileDirname}\\main.exe",
+                "main.cpp",
+                "Tokenizer.cpp"
             ],
             "options": {
                 "cwd": "${fileDirname}"

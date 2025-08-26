@@ -1,15 +1,12 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include "./Tokenizer.h"
 
 using namespace std;
 
 int main() {
     std::string text = "declare x = 5 + 3;";
-    std::istringstream iss(text);
-    std::string word;
-
-    while (iss >> word) {
-        std::cout << word << std::endl;
-    }
+    Tokenizer* tokenizer = new Tokenizer();
+    tokenizer->tokenize(text);
 }
