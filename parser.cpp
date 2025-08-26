@@ -1,3 +1,4 @@
+//parser to parse texts into AST tree
 class parser
 {
 private:
