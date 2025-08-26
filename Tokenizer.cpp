@@ -5,6 +5,12 @@ Token::Token(TokenType type)
     this->type = type;
 }
 
+Token::Token(TokenType type, string value)
+{
+    this->type = type;
+    this->value = value;
+}
+
 string Token::tokenTypeToString() {
     switch (type) {
         case TokenType::DECLARE:    return "DECLARE";
@@ -26,6 +32,7 @@ void Tokenizer::printTokens(vector<Token*> tokens){
     }
 }
 
+//Check whether every single char is digit
 bool Tokenizer::isNumb(string str){
     for (size_t i = 0; i < str.size(); i++)
     {
@@ -65,12 +72,12 @@ vector<Token*> Tokenizer::tokenize(string input){
         } 
         else if (this->isNumb(word))
         {
-            tokens.push_back(new Token(TokenType::NUMBER));
+            tokens.push_back(new Token(TokenType::NUMBER, word));
             continue;
         }
         else
         {
-            tokens.push_back(new Token(TokenType::IDENTIFIER));
+            tokens.push_back(new Token(TokenType::IDENTIFIER, word));
             continue;
         }
         

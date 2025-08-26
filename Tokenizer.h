@@ -21,8 +21,10 @@ class Token
 {
 private:
     TokenType type;
+    string value;
 public:
     Token(TokenType type);
+    Token(TokenType type, string value);
     string tokenTypeToString();
 };
 
