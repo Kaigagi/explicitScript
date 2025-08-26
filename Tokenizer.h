@@ -26,6 +26,8 @@ public:
     Token(TokenType type);
     Token(TokenType type, string value);
     string tokenTypeToString();
+    TokenType getType();
+    string getValue();
 };
 
 class Tokenizer

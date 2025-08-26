@@ -5,6 +5,7 @@
 using namespace std;
 
 enum class NodeType{
+    PROGRAM,
     STATEMENT,
     DECLARATION
 };
@@ -14,9 +15,11 @@ class ASTNode
 {
 private:
     NodeType type;
+    vector<ASTNode*> children;
 public:
     ASTNode(NodeType type);
     ~ASTNode();
+    void addChild(ASTNode* node);
 };
 
 

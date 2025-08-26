@@ -11,6 +11,14 @@ Token::Token(TokenType type, string value)
     this->value = value;
 }
 
+TokenType Token::getType(){
+    return this->type;
+}
+
+string Token::getValue(){
+    return this->value;
+}
+
 string Token::tokenTypeToString() {
     switch (type) {
         case TokenType::DECLARE:    return "DECLARE";
@@ -24,6 +32,8 @@ string Token::tokenTypeToString() {
         default: return "UNKNOWN";
     }
 }
+
+//Tokenizer functions  ---------------------------------------------------------------
 
 void Tokenizer::printTokens(vector<Token*> tokens){
     for (size_t i = 0; i < tokens.size(); i++)
