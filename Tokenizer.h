@@ -9,7 +9,11 @@ enum class TokenType{
     DECLARE,
     AS,
     TYPE,
-    STRING
+    STRING,
+    EQUAL,
+    IDENTIFIER,
+    TNUMBER,
+    NUMBER,
 };
 
 //Token is similar to a linked list for unlimited size 
@@ -29,6 +33,7 @@ private:
 public:
     vector<Token*> tokenize(string input);
     void printTokens(vector<Token*> tokens);
+    bool isNumb(string str);
 };
 
 

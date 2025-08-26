@@ -6,7 +6,7 @@
 using namespace std;
 
 int main() {
-    std::string text = "declare x = 5 + 3;";
+    std::string text = "declare x  = 5 as number";
     Tokenizer* tokenizer = new Tokenizer();
     tokenizer->tokenize(text);
 }
