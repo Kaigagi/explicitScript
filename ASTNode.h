@@ -10,6 +10,11 @@ enum class NodeType{
     DECLARATION
 };
 
+enum class PrimaryType{
+    NUMB,
+    STRING
+};
+
 //Used to build an AST (Abstract Syntax Tree)
 class ASTNode
 {
@@ -21,6 +26,18 @@ public:
     ~ASTNode();
     void addChild(ASTNode* node);
 };
+
+class DeclarationNode : public ASTNode
+{
+private:
+    string identifier;
+    PrimaryType type;
+    string value;
+public:
+    DeclarationNode(string identifier, PrimaryType type, string value);
+    ~DeclarationNode();
+};
+
 
 
 
