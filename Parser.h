@@ -13,7 +13,8 @@ public:
     Parser(/* args */);
     ~Parser();
 
+    bool match(vector<Token*> &tokens, TokenType type, string* value = nullptr);
     ASTNode* parseStatement(vector<Token*> &tokens);
-    ASTNode* parseDeclaration(vector<Token*> &tokens);
+    DeclarationNode* parseDeclaration(vector<Token*> &tokens);
     ASTNode* tokenToAST(vector<Token*> tokens);
 };
