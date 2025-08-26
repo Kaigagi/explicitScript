@@ -1,23 +1,25 @@
+#pragma once
+
 #include <iostream>
 #include <vector>
 using namespace std;
 
+enum class NodeType{
+    STATEMENT,
+    DECLARATION
+};
+
+//Used to build an AST (Abstract Syntax Tree)
 class ASTNode
 {
 private:
-    
+    NodeType type;
 public:
-    ASTNode(/* args */);
+    ASTNode(NodeType type);
     ~ASTNode();
 };
 
-ASTNode::ASTNode(/* args */)
-{
-}
 
-ASTNode::~ASTNode()
-{
-}
 
 
 
