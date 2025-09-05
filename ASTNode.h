@@ -23,10 +23,12 @@ private:
     vector<ASTNode*> children;
 public:
     ASTNode(NodeType type);
-    ~ASTNode();
+    virtual ~ASTNode();
     void addChild(ASTNode* node);
     string printTree(int depth = 0);
     string nodeTypeToString();
+    virtual string printCPlusCode();
+    vector<ASTNode*> getChildren();
 };
 
 class DeclarationNode : public ASTNode
@@ -37,7 +39,8 @@ private:
     string value;
 public:
     DeclarationNode(string identifier, PrimaryType type, string value);
-    ~DeclarationNode();
+    ~DeclarationNode() override;
+    string printCPlusCode() override;
 };
 
 

@@ -15,4 +15,9 @@ int main() {
     ASTNode* head = parser->tokenToAST(tokens);
     cout<<endl;
     cout<<head->printTree();
+    for (ASTNode* child: head->getChildren())
+    {
+        cout<<child->printCPlusCode();
+    }
+    
 }

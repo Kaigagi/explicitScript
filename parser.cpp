@@ -15,7 +15,7 @@ bool Parser::match(vector<Token *> &tokens, TokenType type, string *value)
     {
         if (tokens[0]->getValue() != "")
         {
-            value = &tokens[0]->getValue();
+            *value = tokens[0]->getValue();
         }
 
         tokens.erase(tokens.begin());

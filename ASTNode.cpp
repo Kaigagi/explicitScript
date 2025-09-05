@@ -16,6 +16,10 @@ void ASTNode::addChild(ASTNode *node)
     this->children.push_back(node);
 }
 
+vector<ASTNode*> ASTNode::getChildren(){
+    return children;
+}
+
 string ASTNode::nodeTypeToString() {
     switch (this->type) {
         case NodeType::PROGRAM:     return "PROGRAM";
@@ -46,10 +50,31 @@ string ASTNode::printTree(int depth)
     return oss.str();
 }
 
+string ASTNode::printCPlusCode(){
+    return "";
+}
+
 // Declaration Node ------------------------------------------------
+DeclarationNode::~DeclarationNode() {
+    // cleanup if needed
+}
+
 DeclarationNode::DeclarationNode(string identifier, PrimaryType type, string value) : ASTNode(NodeType::DECLARATION)
 {
     this->identifier = identifier;
     this->type = type;
     this->value = value;
+}
+
+string DeclarationNode::printCPlusCode(){
+    switch (type)
+    {
+    case PrimaryType::NUMB :
+        {
+            return "int " + identifier + " = " + value + ";";
+        }
+    
+    default:
+        break;
+    }
 }
