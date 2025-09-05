@@ -60,7 +60,5 @@
         "**/.hg": true,
         "**/.DS_Store": true,
         "**/Thumbs.db": true,
-        "**/*.obj": true,
-        "**/*.pdb": true,
     }
 }
