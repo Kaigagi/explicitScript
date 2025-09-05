@@ -21,28 +21,32 @@ string Token::getValue()
     return this->value;
 }
 
-string Token::tokenTypeToString()
+std::string Token::tokenTypeToString()
 {
     switch (type)
     {
-    case TokenType::DECLARE:
-        return "DECLARE";
-    case TokenType::AS:
-        return "AS";
-    case TokenType::TYPE:
-        return "TYPE";
-    case TokenType::STRING:
-        return "STRING";
-    case TokenType::EQUAL:
-        return "EQUAL";
-    case TokenType::IDENTIFIER:
-        return "IDENTIFIER";
-    case TokenType::TNUMBER:
-        return "TNUMBER";
-    case TokenType::NUMBER:
-        return "NUMBER";
-    default:
-        return "UNKNOWN";
+        case TokenType::DECLARE:       return "DECLARE";
+        case TokenType::AS:            return "AS";
+        case TokenType::TYPE:          return "TYPE";
+        case TokenType::STRING:        return "STRING";
+        case TokenType::EQUAL:         return "EQUAL";
+        case TokenType::IDENTIFIER:    return "IDENTIFIER";
+        case TokenType::TNUMBER:       return "TNUMBER";
+        case TokenType::NUMBER:        return "NUMBER";
+        case TokenType::AND:           return "AND";
+        case TokenType::OR:            return "OR";
+        case TokenType::LESS:          return "LESS";
+        case TokenType::GREATER:       return "GREATER";
+        case TokenType::EQLESS:        return "EQLESS";
+        case TokenType::EQGREATER:     return "EQGREATER";
+        case TokenType::NOEQUAL:       return "NOEQUAL";
+        case TokenType::PLUS:          return "PLUS";
+        case TokenType::MINUS:         return "MINUS";
+        case TokenType::MULTI:         return "MULTI";
+        case TokenType::DIVID:         return "DIVID";
+        case TokenType::EXCLAMATION:   return "EXCLAMATION";
+        case TokenType::NEWLINE:       return "NEWLINE"; 
+        default:                        return "UNKNOWN";
     }
 }
 
