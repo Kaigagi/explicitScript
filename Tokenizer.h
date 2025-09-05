@@ -10,11 +10,15 @@ enum class TokenType{
     AS,
     TYPE,
     STRING,
+<<<<<<< HEAD
     TSTRING,
+=======
+>>>>>>> f5041f5fef41b5d3be57a8f1a4f62194f611420d
     EQUAL,
     IDENTIFIER,
     TNUMBER,
     NUMBER,
+<<<<<<< HEAD
     //After Phase 1 - Declaration
     NEWLINE,
     AND,
@@ -29,6 +33,8 @@ enum class TokenType{
     MULTI,
     DIVID,
     EXCLAMATION
+=======
+>>>>>>> f5041f5fef41b5d3be57a8f1a4f62194f611420d
 };
 
 //Token is similar to a linked list for unlimited size 
@@ -53,7 +59,10 @@ public:
     vector<Token*> tokenize(string input);
     void printTokens(vector<Token*> tokens);
     bool isNumb(string str);
+<<<<<<< HEAD
     bool isString(const string &str);
+=======
+>>>>>>> f5041f5fef41b5d3be57a8f1a4f62194f611420d
 };
 
 

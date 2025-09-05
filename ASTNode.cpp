@@ -4,7 +4,10 @@ using namespace std;
 
 ASTNode::ASTNode(NodeType type)
 {
+<<<<<<< HEAD
     this->type = type;
+=======
+>>>>>>> f5041f5fef41b5d3be57a8f1a4f62194f611420d
 }
 
 ASTNode::~ASTNode()
@@ -16,10 +19,13 @@ void ASTNode::addChild(ASTNode *node)
     this->children.push_back(node);
 }
 
+<<<<<<< HEAD
 vector<ASTNode*> ASTNode::getChildren(){
     return children;
 }
 
+=======
+>>>>>>> f5041f5fef41b5d3be57a8f1a4f62194f611420d
 string ASTNode::nodeTypeToString() {
     switch (this->type) {
         case NodeType::PROGRAM:     return "PROGRAM";
@@ -30,7 +36,11 @@ string ASTNode::nodeTypeToString() {
 }
 
 // Recursive print function
+<<<<<<< HEAD
 string ASTNode::printTree(int depth)
+=======
+string ASTNode::printTree(int depth = 0)
+>>>>>>> f5041f5fef41b5d3be57a8f1a4f62194f611420d
 {
     std::ostringstream oss;
 
@@ -50,6 +60,7 @@ string ASTNode::printTree(int depth)
     return oss.str();
 }
 
+<<<<<<< HEAD
 string ASTNode::printCPlusCode(){
     return "";
 }
@@ -59,11 +70,15 @@ DeclarationNode::~DeclarationNode() {
     // cleanup if needed
 }
 
+=======
+// Declaration Node ------------------------------------------------
+>>>>>>> f5041f5fef41b5d3be57a8f1a4f62194f611420d
 DeclarationNode::DeclarationNode(string identifier, PrimaryType type, string value) : ASTNode(NodeType::DECLARATION)
 {
     this->identifier = identifier;
     this->type = type;
     this->value = value;
+<<<<<<< HEAD
 }
 
 string DeclarationNode::printCPlusCode(){
@@ -77,4 +92,6 @@ string DeclarationNode::printCPlusCode(){
     default:
         break;
     }
+=======
+>>>>>>> f5041f5fef41b5d3be57a8f1a4f62194f611420d
 }
