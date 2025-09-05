@@ -4,6 +4,7 @@ using namespace std;
 
 ASTNode::ASTNode(NodeType type)
 {
+    this->type = type;
 }
 
 ASTNode::~ASTNode()

@@ -14,6 +14,8 @@ enum class TokenType{
     IDENTIFIER,
     TNUMBER,
     NUMBER,
+    //After Phase 1 - Declaration
+    NEWLINE
 };
 
 //Token is similar to a linked list for unlimited size 
