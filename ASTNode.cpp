@@ -1,4 +1,6 @@
 #include "ASTNode.h"
+#include <sstream>
+using namespace std;
 
 ASTNode::ASTNode(NodeType type)
 {
@@ -6,15 +8,46 @@ ASTNode::ASTNode(NodeType type)
 
 ASTNode::~ASTNode()
 {
-
 }
 
-void ASTNode::addChild(ASTNode* node){
+void ASTNode::addChild(ASTNode *node)
+{
     this->children.push_back(node);
 }
 
-//Declaration Node ------------------------------------------------
-DeclarationNode::DeclarationNode(string identifier, PrimaryType type, string value){
+string ASTNode::nodeTypeToString() {
+    switch (this->type) {
+        case NodeType::PROGRAM:     return "PROGRAM";
+        case NodeType::STATEMENT:   return "STATEMENT";
+        case NodeType::DECLARATION: return "DECLARATION";
+        default:                    return "UNKNOWN";
+    }
+}
+
+// Recursive print function
+string ASTNode::printTree(int depth = 0)
+{
+    std::ostringstream oss;
+
+    // Indentation based on depth
+    for (int i = 0; i < depth; i++)
+        oss << "  ";
+
+    // Print current node
+    oss << (nodeTypeToString()) << "\n";
+
+    // Recursively print children
+    for (ASTNode *child : children)
+    {
+        oss << child->printTree(depth + 1);
+    }
+
+    return oss.str();
+}
+
+// Declaration Node ------------------------------------------------
+DeclarationNode::DeclarationNode(string identifier, PrimaryType type, string value) : ASTNode(NodeType::DECLARATION)
+{
     this->identifier = identifier;
     this->type = type;
     this->value = value;
