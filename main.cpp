@@ -7,14 +7,19 @@
 
 using namespace std;
 
-string readCodeFile(string path){
+std::string readCodeFile(const std::string& path) {
     std::ifstream file(path);
     if (!file.is_open()) {
         throw std::runtime_error("Failed to open file: " + path);
     }
 
+    std::string line;
     std::stringstream buffer;
-    buffer << file.rdbuf();  // read entire file into stringstream
+
+    while (std::getline(file, line)) {
+        buffer << line << " \\n "; // insert " \n " between lines to detect new line
+    }
+
     return buffer.str();
 }
 

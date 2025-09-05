@@ -163,7 +163,7 @@ vector<Token *> Tokenizer::tokenize(string input)
         {
             tokens.push_back(new Token(TokenType::STRING, word));
         } 
-        else if (word == "\n") 
+        else if (word == "\\n") 
         {
             tokens.push_back(new Token(TokenType::NEWLINE));
         }
