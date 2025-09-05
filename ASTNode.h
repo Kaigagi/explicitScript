@@ -43,6 +43,18 @@ public:
     string printCPlusCode() override;
 };
 
+class ExpressionNode : public ASTNode
+{
+private:
+    string identifier;
+    PrimaryType type;
+    string value;
+public:
+    ExpressionNode(string identifier, PrimaryType type, string value);
+    ~ExpressionNode() override;
+    string printCPlusCode() override;
+};
+
 
 
 
