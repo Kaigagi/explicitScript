@@ -9,12 +9,12 @@ Parser::~Parser()
 {
 }
 
-bool Parser::match(vector<Token*> &tokens, TokenType type, string &value){
+bool Parser::match(vector<Token*> &tokens, TokenType type, string* value = nullptr){
     if (tokens[0]->getType() == type)
     {
         if (tokens[0]->getValue() != "")
         {
-            value = tokens[0]->getValue();
+            value = &tokens[0]->getValue();
         }
         
         tokens.erase(tokens.begin());
@@ -23,16 +23,20 @@ bool Parser::match(vector<Token*> &tokens, TokenType type, string &value){
     return false;
 }
 
-ASTNode* Parser::parseDeclaration(vector<Token*> &tokens){
+DeclarationNode* Parser::parseDeclaration(vector<Token*> &tokens){
+    string identifier;
+    string value;
+    PrimaryType type;
+
     if (!match(tokens, TokenType::DECLARE)) return nullptr;
-    if (!match(tokens, TokenType::IDENTIFIER)) return nullptr;
+    if (!match(tokens, TokenType::IDENTIFIER, &identifier)) return nullptr;
     if (!match(tokens, TokenType::EQUAL)) return nullptr;
     //TODO: Not only number
-    if (!match(tokens, TokenType::NUMBER)) return nullptr;
+    if (!match(tokens, TokenType::NUMBER, &value)) return nullptr;
     if (!match(tokens, TokenType::AS)) return nullptr;
     if (!match(tokens, TokenType::TNUMBER)) return nullptr;
     
-    return new DeclarationNode
+    return new DeclarationNode(identifier, type, value);
 }
 
 ASTNode* Parser::parseStatement(vector<Token*> &tokens){
