@@ -1,0 +1,4 @@
+# C++ build artifacts
+*.pdb
+*.obj
+*.ilk
