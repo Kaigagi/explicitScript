@@ -25,7 +25,7 @@ public:
     ASTNode(NodeType type);
     ~ASTNode();
     void addChild(ASTNode* node);
-    string printTree(int depth);
+    string printTree(int depth = 0);
     string nodeTypeToString();
 };
 

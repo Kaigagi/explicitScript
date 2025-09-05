@@ -10,7 +10,9 @@
                 "/nologo",
                 "/Fe${fileDirname}\\main.exe",
                 "main.cpp",
-                "Tokenizer.cpp"
+                "Tokenizer.cpp",
+                "ASTNode.cpp",
+                "Parser.cpp"
             ],
             "options": {
                 "cwd": "${fileDirname}"

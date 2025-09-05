@@ -25,7 +25,7 @@ string ASTNode::nodeTypeToString() {
 }
 
 // Recursive print function
-string ASTNode::printTree(int depth = 0)
+string ASTNode::printTree(int depth)
 {
     std::ostringstream oss;
 
