@@ -46,15 +46,64 @@ public:
 class ExpressionNode : public ASTNode
 {
 private:
-    string identifier;
-    PrimaryType type;
-    string value;
+
 public:
-    ExpressionNode(string identifier, PrimaryType type, string value);
+    ExpressionNode();
     ~ExpressionNode() override;
     string printCPlusCode() override;
 };
 
+//Its children are the terms in an or expression
+class OrExpressionNode : public ExpressionNode
+{
+private:
+
+public:
+    OrExpressionNode();
+    ~OrExpressionNode() override;
+    string printCPlusCode() override;
+};
+
+//Its children are the terms in an and expression
+class AndExpressionNode : public ExpressionNode
+{
+private:
+
+public:
+    AndExpressionNode();
+    ~AndExpressionNode() override;
+    string printCPlusCode() override;
+};
+
+class EqualityExpressionNode : public ExpressionNode
+{
+private:
+
+public:
+    EqualityExpressionNode();
+    ~EqualityExpressionNode() override;
+    string printCPlusCode() override;
+};
+
+class RelationalExpressionNode : public ExpressionNode
+{
+private:
+
+public:
+    RelationalExpressionNode();
+    ~RelationalExpressionNode() override;
+    string printCPlusCode() override;
+};
+
+class AdditiveExpressionNode : public ExpressionNode
+{
+private:
+
+public:
+    AdditiveExpressionNode();
+    ~AdditiveExpressionNode() override;
+    string printCPlusCode() override;
+};
 
 
 
