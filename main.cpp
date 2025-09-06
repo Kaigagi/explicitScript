@@ -1,7 +1,6 @@
 #include <iostream>
 #include <sstream>
 #include <string>
-<<<<<<< HEAD
 #include <fstream>
 #include "./Tokenizer.h"
 #include "./Parser.h"
@@ -38,14 +37,4 @@ int main() {
     //     cout<<child->printCPlusCode();
     // }
     
-=======
-#include "./Tokenizer.h"
-
-using namespace std;
-
-int main() {
-    std::string text = "declare x  = 5 as number";
-    Tokenizer* tokenizer = new Tokenizer();
-    tokenizer->tokenize(text);
->>>>>>> f5041f5fef41b5d3be57a8f1a4f62194f611420d
 }

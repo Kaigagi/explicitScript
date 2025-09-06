@@ -51,12 +51,8 @@
         "xloctime": "cpp",
         "xmemory": "cpp",
         "xtr1common": "cpp",
-<<<<<<< HEAD
         "xutility": "cpp",
         "fstream": "cpp"
-=======
-        "xutility": "cpp"
->>>>>>> f5041f5fef41b5d3be57a8f1a4f62194f611420d
     },
     "files.exclude": {
         "**/.git": true,
@@ -64,10 +60,5 @@
         "**/.hg": true,
         "**/.DS_Store": true,
         "**/Thumbs.db": true,
-<<<<<<< HEAD
-=======
-        "**/*.obj": true,
-        "**/*.pdb": true,
->>>>>>> f5041f5fef41b5d3be57a8f1a4f62194f611420d
     }
 }
