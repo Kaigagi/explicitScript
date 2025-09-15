@@ -45,12 +45,12 @@ OrExpressionNode *Parser::parseOrExpression(vector<Token*> &tokens){
 
 AndExpressionNode *Parser::parseAndExpression(vector<Token*> &tokens){
     AndExpressionNode* andExpr = new AndExpressionNode();
-    andExpr->addChild(parseAndExpression(tokens));
+    andExpr->addChild(parseEqualExpression(tokens));
     while (true)
     {
-        if (match(tokens, TokenType::OR))
+        if (match(tokens, TokenType::AND))
         {
-            andExpr->addChild(parseAndExpression(tokens));
+            andExpr->addChild(parseEqualExpression(tokens));
         } else {
             break;
         }
@@ -59,11 +59,34 @@ AndExpressionNode *Parser::parseAndExpression(vector<Token*> &tokens){
 }
 
 EqualityExpressionNode *Parser::parseEqualExpression(vector<Token*> &tokens){
-
+    EqualityExpressionNode* eqExpr = new EqualityExpressionNode();
+    eqExpr->addChild(parseRelationalExpression(tokens));
+    while (true)
+    {
+        if (match(tokens, TokenType::EQUAL) || match(tokens, TokenType::NOEQUAL))
+        {
+            eqExpr->addChild(parseRelationalExpression(tokens));
+        } else {
+            break;
+        }
+    }
+    return eqExpr;
 }
 
 RelationalExpressionNode *Parser::parseRelationalExpression(vector<Token*> &tokens){
-
+    RelationalExpressionNode* relatExpr = new RelationalExpressionNode();
+    relatExpr->addChild(parseAdditiveExpression(tokens));
+    while (true)
+    {
+        if (match(tokens, TokenType::LESS) || match(tokens, TokenType::GREATER)
+            || match(tokens, TokenType::EQLESS) || match(tokens, TokenType::EQGREATER))
+        {
+            relatExpr->addChild(parseAdditiveExpression(tokens));
+        } else {
+            break;
+        }
+    }
+    return relatExpr;
 }
 
 AdditiveExpressionNode *Parser::parseAdditiveExpression(vector<Token*> &tokens){
