@@ -105,6 +105,26 @@ public:
     string printCPlusCode() override;
 };
 
+class MultiplicativeExpressionNode : public ExpressionNode
+{
+private:
+
+public:
+    MultiplicativeExpressionNode();
+    ~MultiplicativeExpressionNode() override;
+    string printCPlusCode() override;
+};
+
+class UnaryExpressionNode : public ExpressionNode
+{
+private:
+
+public:
+    UnaryExpressionNode();
+    ~UnaryExpressionNode() override;
+    string printCPlusCode() override;
+};
+
 
 
 
