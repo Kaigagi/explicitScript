@@ -125,6 +125,16 @@ public:
     string printCPlusCode() override;
 };
 
+class PrimaryNode : public ExpressionNode
+{
+private:
+
+public:
+    PrimaryNode();
+    ~PrimaryNode() override;
+    string printCPlusCode() override;
+};
+
 
 
 

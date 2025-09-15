@@ -24,6 +24,60 @@ bool Parser::match(vector<Token *> &tokens, TokenType type, string *value)
     return false;
 }
 
+ExpressionNode *Parser::parseExpression(vector<Token*> &tokens){
+    return parseOrExpression(tokens);
+}
+
+OrExpressionNode *Parser::parseOrExpression(vector<Token*> &tokens){
+    OrExpressionNode* orExpr = new OrExpressionNode();
+    orExpr->addChild(parseAndExpression(tokens));
+    while (true)
+    {
+        if (match(tokens, TokenType::OR))
+        {
+            orExpr->addChild(parseAndExpression(tokens));
+        } else {
+            break;
+        }
+    }
+    return orExpr;
+}
+
+AndExpressionNode *Parser::parseAndExpression(vector<Token*> &tokens){
+    AndExpressionNode* andExpr = new AndExpressionNode();
+    andExpr->addChild(parseAndExpression(tokens));
+    while (true)
+    {
+        if (match(tokens, TokenType::OR))
+        {
+            andExpr->addChild(parseAndExpression(tokens));
+        } else {
+            break;
+        }
+    }
+    return andExpr;
+}
+
+EqualityExpressionNode *Parser::parseEqualExpression(vector<Token*> &tokens){
+
+}
+
+RelationalExpressionNode *Parser::parseRelationalExpression(vector<Token*> &tokens){
+
+}
+
+AdditiveExpressionNode *Parser::parseAdditiveExpression(vector<Token*> &tokens){
+
+}
+
+MultiplicativeExpressionNode *Parser::parseMultiExpression(vector<Token*> &tokens){
+
+}
+
+UnaryExpressionNode *Parser::parseUnaryExpression(vector<Token*> &tokens){
+
+}
+
 DeclarationNode *Parser::parseDeclaration(vector<Token *> &tokens)
 {
     string identifier;
