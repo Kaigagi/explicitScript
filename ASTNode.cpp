@@ -13,7 +13,17 @@ ASTNode::~ASTNode()
 
 void ASTNode::addChild(ASTNode *node)
 {
+    if (node == nullptr)
+    {
+        return;
+    }
+    
     this->children.push_back(node);
+}
+
+int ASTNode::GetChlldCount()
+{
+    return this->children.size();
 }
 
 vector<ASTNode*> ASTNode::getChildren(){
@@ -64,6 +74,8 @@ DeclarationNode::DeclarationNode(string identifier, ExpressionNode* expr, Primar
     this->identifier = identifier;
     this->expr = expr;
     this->type = type;
+
+    this->addChild(expr);
 }
 
 string DeclarationNode::printCPlusCode(){
@@ -116,7 +128,7 @@ PrimaryNode::~PrimaryNode() {
     // cleanup if needed
 }
 
-PrimaryNode::PrimaryNode(PrimaryType type, string value) : ExpressionNode()
+PrimaryNode::PrimaryNode(string value) : ExpressionNode()
 {
     this->value = value;
 }

@@ -40,6 +40,10 @@ OrExpressionNode *Parser::parseOrExpression(vector<Token*> &tokens){
             break;
         }
     }
+    if (orExpr->GetChlldCount() == 0)
+    {
+        return nullptr;
+    }
     return orExpr;
 }
 
@@ -55,6 +59,10 @@ AndExpressionNode *Parser::parseAndExpression(vector<Token*> &tokens){
             break;
         }
     }
+    if (andExpr->GetChlldCount() == 0)
+    {
+        return nullptr;
+    }
     return andExpr;
 }
 
@@ -69,6 +77,10 @@ EqualityExpressionNode *Parser::parseEqualExpression(vector<Token*> &tokens){
         } else {
             break;
         }
+    }
+    if (eqExpr->GetChlldCount() == 0)
+    {
+        return nullptr;
     }
     return eqExpr;
 }
@@ -86,6 +98,10 @@ RelationalExpressionNode *Parser::parseRelationalExpression(vector<Token*> &toke
             break;
         }
     }
+    if (relatExpr->GetChlldCount() == 0)
+    {
+        return nullptr;
+    }
     return relatExpr;
 }
 
@@ -100,6 +116,10 @@ AdditiveExpressionNode *Parser::parseAdditiveExpression(vector<Token*> &tokens){
         } else {
             break;
         }
+    }
+    if (addExpr->GetChlldCount() == 0)
+    {
+        return nullptr;
     }
     return addExpr;
 }
@@ -116,6 +136,10 @@ MultiplicativeExpressionNode *Parser::parseMultiExpression(vector<Token*> &token
             break;
         }
     }
+    if (multiExpr->GetChlldCount() == 0)
+    {
+        return nullptr;
+    }
     return multiExpr;
 }
 
@@ -123,20 +147,31 @@ UnaryExpressionNode *Parser::parseUnaryExpression(vector<Token*> &tokens){
     UnaryExpressionNode* unaExpr = new UnaryExpressionNode();
     if (match(tokens, TokenType::EXCLAMATION) || match(tokens, TokenType::MINUS))
     {
-        parseUnaryExpression(tokens);
+        UnaryExpressionNode* nested = parseUnaryExpression(tokens);
+        if (nested == nullptr)
+        {
+            return nullptr;
+        }
+        unaExpr->addChild(nested);
     } else{
-        parsePrimary(tokens);
+        unaExpr->addChild(parsePrimary(tokens));
     }
-    
+
+    if (unaExpr->GetChlldCount() == 0)
+    {
+        return nullptr;
+    }
     return unaExpr;
 }
 
 PrimaryNode *Parser::parsePrimary(vector<Token*> &tokens){
-    if (true)
+    string* value;
+    if (match(tokens, TokenType::NUMBER, value) || match(tokens, TokenType::STRING, value))
     {
-        /* code */
+        return new PrimaryNode(*value);
+    } else {
+        return nullptr;
     }
-    
 }
 
 PrimaryType Parser::matchPrimaryType(vector<Token *> &tokens){

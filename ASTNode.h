@@ -27,6 +27,7 @@ public:
     ASTNode(NodeType type);
     virtual ~ASTNode();
     void addChild(ASTNode* node);
+    int GetChlldCount();
     string printTree(int depth = 0);
     string nodeTypeToString();
     virtual string printCPlusCode();
@@ -133,7 +134,7 @@ private:
 
 public:
     string value;
-    PrimaryNode(PrimaryType type, string value);
+    PrimaryNode(string value);
     ~PrimaryNode() override;
     string printCPlusCode() override;
 };
