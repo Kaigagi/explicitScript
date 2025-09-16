@@ -127,7 +127,19 @@ public:
     string printCPlusCode() override;
 };
 
-class DeclarationNode : public ASTNode
+//------------------------------------------------------
+//Statement node
+class StatementNode : public ASTNode
+{
+private:
+
+public:
+    StatementNode();
+    ~StatementNode() override;
+    string printCPlusCode() override;
+};
+
+class DeclarationNode : public StatementNode
 {
 private:
     string identifier;
@@ -138,6 +150,8 @@ public:
     ~DeclarationNode() override;
     string printCPlusCode() override;
 };
+
+
 
 
 

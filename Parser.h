@@ -14,7 +14,7 @@ public:
     ~Parser();
 
     bool match(vector<Token*> &tokens, TokenType type, string* value = nullptr);
-    ASTNode* parseStatement(vector<Token*> &tokens);
+    StatementNode* parseStatement(vector<Token*> &tokens);
     DeclarationNode* parseDeclaration(vector<Token*> &tokens);
     ExpressionNode* parseExpression(vector<Token*> &tokens);
     OrExpressionNode* parseOrExpression(vector<Token*> &tokens);

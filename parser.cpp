@@ -209,13 +209,13 @@ DeclarationNode *Parser::parseDeclaration(vector<Token *> &tokens)
     return new DeclarationNode(identifier, expr, PrimaryType::NUMB);
 }
 
-ASTNode *Parser::parseStatement(vector<Token *> &tokens)
+StatementNode *Parser::parseStatement(vector<Token *> &tokens)
 {
     switch (tokens[0]->getType())
     {
     case TokenType::DECLARE:
     {
-        ASTNode *node = parseDeclaration(tokens);
+        DeclarationNode *node = parseDeclaration(tokens);
         return node;
         break;
     }
@@ -231,6 +231,7 @@ ASTNode *Parser::tokenToAST(vector<Token *> tokens)
     ASTNode *programNode = new ASTNode(NodeType::PROGRAM);
     while (tokens.size() > 0)
     {
+        
         programNode->addChild(parseStatement(tokens));
     }
 

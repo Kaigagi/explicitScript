@@ -64,6 +64,8 @@ string ASTNode::printCPlusCode(){
     return "";
 }
 
+// Statement Node ------------------------------------------------
+
 // Declaration Node ------------------------------------------------
 DeclarationNode::~DeclarationNode() {
     // cleanup if needed
