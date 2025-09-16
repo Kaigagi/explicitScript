@@ -29,9 +29,9 @@ int main() {
     Parser* parser = new Parser();
 
     vector<Token *> tokens = tokenizer->tokenize(text);
-    // ASTNode* head = parser->tokenToAST(tokens);
-    // cout<<endl;
-    // cout<<head->printTree();
+    ASTNode* head = parser->tokenToAST(tokens);
+    cout<<endl;
+    cout<<head->printTree();
     // for (ASTNode* child: head->getChildren())
     // {
     //     cout<<child->printCPlusCode();

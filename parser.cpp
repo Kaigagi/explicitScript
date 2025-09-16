@@ -13,7 +13,7 @@ bool Parser::match(vector<Token *> &tokens, TokenType type, string *value)
 {
     if (tokens[0]->getType() == type)
     {
-        if (tokens[0]->getValue() != "")
+        if (tokens[0]->getValue() != "" && value != nullptr)
         {
             *value = tokens[0]->getValue();
         }
@@ -165,10 +165,10 @@ UnaryExpressionNode *Parser::parseUnaryExpression(vector<Token*> &tokens){
 }
 
 PrimaryNode *Parser::parsePrimary(vector<Token*> &tokens){
-    string* value;
-    if (match(tokens, TokenType::NUMBER, value) || match(tokens, TokenType::STRING, value))
+    string value;
+    if (match(tokens, TokenType::NUMBER, &value) || match(tokens, TokenType::STRING, &value))
     {
-        return new PrimaryNode(*value);
+        return new PrimaryNode(value);
     } else {
         return nullptr;
     }

@@ -34,18 +34,6 @@ public:
     vector<ASTNode*> getChildren();
 };
 
-class DeclarationNode : public ASTNode
-{
-private:
-    string identifier;
-    ExpressionNode* expr;
-    PrimaryType type;
-public:
-    DeclarationNode(string identifier, ExpressionNode* expr, PrimaryType type);
-    ~DeclarationNode() override;
-    string printCPlusCode() override;
-};
-
 class ExpressionNode : public ASTNode
 {
 private:
@@ -136,6 +124,18 @@ public:
     string value;
     PrimaryNode(string value);
     ~PrimaryNode() override;
+    string printCPlusCode() override;
+};
+
+class DeclarationNode : public ASTNode
+{
+private:
+    string identifier;
+    ExpressionNode* expr;
+    PrimaryType type;
+public:
+    DeclarationNode(string identifier, ExpressionNode* expr, PrimaryType type);
+    ~DeclarationNode() override;
     string printCPlusCode() override;
 };
 
