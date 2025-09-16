@@ -90,15 +90,63 @@ RelationalExpressionNode *Parser::parseRelationalExpression(vector<Token*> &toke
 }
 
 AdditiveExpressionNode *Parser::parseAdditiveExpression(vector<Token*> &tokens){
-
+    AdditiveExpressionNode* addExpr = new AdditiveExpressionNode();
+    addExpr->addChild(parseMultiExpression(tokens));
+    while (true)
+    {
+        if (match(tokens, TokenType::PLUS) || match(tokens, TokenType::MINUS))
+        {
+            addExpr->addChild(parseMultiExpression(tokens));
+        } else {
+            break;
+        }
+    }
+    return addExpr;
 }
 
 MultiplicativeExpressionNode *Parser::parseMultiExpression(vector<Token*> &tokens){
-
+    MultiplicativeExpressionNode* multiExpr = new MultiplicativeExpressionNode();
+    multiExpr->addChild(parseUnaryExpression(tokens));
+    while (true)
+    {
+        if (match(tokens, TokenType::MULTI) || match(tokens, TokenType::DIVID))
+        {
+            multiExpr->addChild(parseUnaryExpression(tokens));
+        } else {
+            break;
+        }
+    }
+    return multiExpr;
 }
 
 UnaryExpressionNode *Parser::parseUnaryExpression(vector<Token*> &tokens){
+    UnaryExpressionNode* unaExpr = new UnaryExpressionNode();
+    if (match(tokens, TokenType::EXCLAMATION) || match(tokens, TokenType::MINUS))
+    {
+        parseUnaryExpression(tokens);
+    } else{
+        parsePrimary(tokens);
+    }
+    
+    return unaExpr;
+}
 
+PrimaryNode *Parser::parsePrimary(vector<Token*> &tokens){
+    if (true)
+    {
+        /* code */
+    }
+    
+}
+
+PrimaryType Parser::matchPrimaryType(vector<Token *> &tokens){
+    if (match(tokens, TokenType::TNUMBER))
+    {
+        return PrimaryType::NUMB;
+    } else {
+        return PrimaryType::UNKNOWN;
+    }
+    
 }
 
 DeclarationNode *Parser::parseDeclaration(vector<Token *> &tokens)
@@ -106,6 +154,7 @@ DeclarationNode *Parser::parseDeclaration(vector<Token *> &tokens)
     string identifier;
     string value;
     PrimaryType type;
+    ExpressionNode* expr = new ExpressionNode;
 
     if (!match(tokens, TokenType::DECLARE))
         return nullptr;
@@ -114,15 +163,15 @@ DeclarationNode *Parser::parseDeclaration(vector<Token *> &tokens)
     if (!match(tokens, TokenType::EQUAL))
         return nullptr;
     // TODO: Not only number
-    if (!match(tokens, TokenType::NUMBER, &value))
-        return nullptr;
+    expr = parseExpression(tokens);
     if (!match(tokens, TokenType::AS))
         return nullptr;
-    if (!match(tokens, TokenType::TNUMBER))
+    type = matchPrimaryType(tokens);
+    if (type == PrimaryType::UNKNOWN)
+    {
         return nullptr;
-
-        //return number as default for testing
-    return new DeclarationNode(identifier, PrimaryType::NUMB, value);
+    }
+    return new DeclarationNode(identifier, expr, PrimaryType::NUMB);
 }
 
 ASTNode *Parser::parseStatement(vector<Token *> &tokens)

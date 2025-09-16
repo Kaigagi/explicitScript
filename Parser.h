@@ -24,5 +24,7 @@ public:
     AdditiveExpressionNode* parseAdditiveExpression(vector<Token*> &tokens);
     MultiplicativeExpressionNode* parseMultiExpression(vector<Token*> &tokens);
     UnaryExpressionNode* parseUnaryExpression(vector<Token*> &tokens);
+    PrimaryNode* parsePrimary(vector<Token*> &tokens);
+    PrimaryType matchPrimaryType(vector<Token*> &tokens);
     ASTNode* tokenToAST(vector<Token*> tokens);
 };

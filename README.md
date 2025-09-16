@@ -28,8 +28,8 @@ identifier --> string
 
 expr           → or_expr
 
-or_expr        → and_expr { "||" and_expr }*
-and_expr       → equality_expr { "&&" equality_expr }*
+or_expr        → and_expr { or and_expr }*
+and_expr       → equality_expr { and equality_expr }*
 equality_expr  → relational_expr { ("==" | "!=") relational_expr }*
 relational_expr→ additive_expr { ("<" | ">" | "<=" | ">=") additive_expr }*
 additive_expr  → multiplicative_expr { ("+" | "-") multiplicative_expr }*

@@ -59,22 +59,68 @@ DeclarationNode::~DeclarationNode() {
     // cleanup if needed
 }
 
-DeclarationNode::DeclarationNode(string identifier, PrimaryType type, string value) : ASTNode(NodeType::DECLARATION)
+DeclarationNode::DeclarationNode(string identifier, ExpressionNode* expr, PrimaryType type) : ASTNode(NodeType::DECLARATION)
 {
     this->identifier = identifier;
+    this->expr = expr;
     this->type = type;
-    this->value = value;
 }
 
 string DeclarationNode::printCPlusCode(){
-    switch (type)
-    {
-    case PrimaryType::NUMB :
-        {
-            return "int " + identifier + " = " + value + ";";
-        }
-    
-    default:
-        break;
-    }
+    return this->expr->printCPlusCode();
+}
+
+// Expression Node -------------------------------------------------
+ExpressionNode::ExpressionNode() : ASTNode(NodeType::EXPRESSION) {}
+ExpressionNode::~ExpressionNode() {}
+string ExpressionNode::printCPlusCode() { return ""; }
+
+// OrExpression Node -----------------------------------------------
+OrExpressionNode::OrExpressionNode() : ExpressionNode() {}
+OrExpressionNode::~OrExpressionNode() {}
+string OrExpressionNode::printCPlusCode() { return ""; }
+
+// AndExpression Node ----------------------------------------------
+AndExpressionNode::AndExpressionNode() : ExpressionNode() {}
+AndExpressionNode::~AndExpressionNode() {}
+string AndExpressionNode::printCPlusCode() { return ""; }
+
+// EqualityExpression Node -----------------------------------------
+EqualityExpressionNode::EqualityExpressionNode() : ExpressionNode() {}
+EqualityExpressionNode::~EqualityExpressionNode() {}
+string EqualityExpressionNode::printCPlusCode() { return ""; }
+
+// RelationalExpression Node ---------------------------------------
+RelationalExpressionNode::RelationalExpressionNode() : ExpressionNode() {}
+RelationalExpressionNode::~RelationalExpressionNode() {}
+string RelationalExpressionNode::printCPlusCode() { return ""; }
+
+// AdditiveExpression Node -----------------------------------------
+AdditiveExpressionNode::AdditiveExpressionNode() : ExpressionNode() {}
+AdditiveExpressionNode::~AdditiveExpressionNode() {}
+string AdditiveExpressionNode::printCPlusCode() { return ""; }
+
+// MultiplicativeExpression Node -----------------------------------
+MultiplicativeExpressionNode::MultiplicativeExpressionNode() : ExpressionNode() {}
+MultiplicativeExpressionNode::~MultiplicativeExpressionNode() {}
+string MultiplicativeExpressionNode::printCPlusCode() { return ""; }
+
+// UnaryExpression Node --------------------------------------------
+UnaryExpressionNode::UnaryExpressionNode() : ExpressionNode() {}
+UnaryExpressionNode::~UnaryExpressionNode() {}
+string UnaryExpressionNode::printCPlusCode() { return ""; }
+
+
+// Primary Node -----------------------------------------------------
+PrimaryNode::~PrimaryNode() {
+    // cleanup if needed
+}
+
+PrimaryNode::PrimaryNode(PrimaryType type, string value) : ExpressionNode()
+{
+    this->value = value;
+}
+
+string PrimaryNode::printCPlusCode(){
+    return this->value;
 }

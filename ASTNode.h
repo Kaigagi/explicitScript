@@ -7,12 +7,14 @@ using namespace std;
 enum class NodeType{
     PROGRAM,
     STATEMENT,
-    DECLARATION
+    DECLARATION,
+    EXPRESSION
 };
 
 enum class PrimaryType{
     NUMB,
-    STRING
+    STRING,
+    UNKNOWN
 };
 
 //Used to build an AST (Abstract Syntax Tree)
@@ -35,10 +37,10 @@ class DeclarationNode : public ASTNode
 {
 private:
     string identifier;
+    ExpressionNode* expr;
     PrimaryType type;
-    string value;
 public:
-    DeclarationNode(string identifier, PrimaryType type, string value);
+    DeclarationNode(string identifier, ExpressionNode* expr, PrimaryType type);
     ~DeclarationNode() override;
     string printCPlusCode() override;
 };
@@ -130,7 +132,8 @@ class PrimaryNode : public ExpressionNode
 private:
 
 public:
-    PrimaryNode();
+    string value;
+    PrimaryNode(PrimaryType type, string value);
     ~PrimaryNode() override;
     string printCPlusCode() override;
 };
