@@ -40,6 +40,7 @@ private:
 
 public:
     ExpressionNode();
+    ExpressionNode(NodeType type);
     ~ExpressionNode() override;
     string printCPlusCode() override;
 };
@@ -134,7 +135,7 @@ class StatementNode : public ASTNode
 private:
 
 public:
-    StatementNode();
+    StatementNode(NodeType type);
     ~StatementNode() override;
     string printCPlusCode() override;
 };

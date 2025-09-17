@@ -25,7 +25,14 @@ bool Parser::match(vector<Token *> &tokens, TokenType type, string *value)
 }
 
 ExpressionNode *Parser::parseExpression(vector<Token*> &tokens){
-    return parseOrExpression(tokens);
+    ExpressionNode* expr = new ExpressionNode();
+    OrExpressionNode* orExpr = parseOrExpression(tokens);
+    if (orExpr == nullptr)
+    {
+        return nullptr;
+    }
+    expr->addChild(orExpr);
+    return expr;
 }
 
 OrExpressionNode *Parser::parseOrExpression(vector<Token*> &tokens){
@@ -217,11 +224,10 @@ StatementNode *Parser::parseStatement(vector<Token *> &tokens)
     {
         DeclarationNode *node = parseDeclaration(tokens);
         return node;
-        break;
     }
 
     default:
-        break;
+        return nullptr;
     }
 }
 
@@ -231,8 +237,19 @@ ASTNode *Parser::tokenToAST(vector<Token *> tokens)
     ASTNode *programNode = new ASTNode(NodeType::PROGRAM);
     while (tokens.size() > 0)
     {
+        StatementNode* statement = parseStatement(tokens);
+        if (statement == nullptr)
+        {
+            break;;
+        } else {
+            programNode->addChild(statement);
+        }
+        //Require new line to start new statement
+        if (!match(tokens, TokenType::NEWLINE))
+        {
+            break;
+        }
         
-        programNode->addChild(parseStatement(tokens));
     }
 
     return programNode;

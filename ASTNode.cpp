@@ -35,6 +35,7 @@ string ASTNode::nodeTypeToString() {
         case NodeType::PROGRAM:     return "PROGRAM";
         case NodeType::STATEMENT:   return "STATEMENT";
         case NodeType::DECLARATION: return "DECLARATION";
+        case NodeType::EXPRESSION:  return "EXPRESSION";
         default:                    return "UNKNOWN";
     }
 }
@@ -42,6 +43,7 @@ string ASTNode::nodeTypeToString() {
 // Recursive print function
 string ASTNode::printTree(int depth)
 {
+    cout<<endl<<"Printing AST Tree:"<<endl;
     std::ostringstream oss;
 
     // Indentation based on depth
@@ -65,13 +67,24 @@ string ASTNode::printCPlusCode(){
 }
 
 // Statement Node ------------------------------------------------
+StatementNode::StatementNode(NodeType type): ASTNode(type){
+
+}
+
+StatementNode::~StatementNode(){
+
+}
+
+string StatementNode::printCPlusCode(){
+    return "";
+}
 
 // Declaration Node ------------------------------------------------
 DeclarationNode::~DeclarationNode() {
     // cleanup if needed
 }
 
-DeclarationNode::DeclarationNode(string identifier, ExpressionNode* expr, PrimaryType type) : ASTNode(NodeType::DECLARATION)
+DeclarationNode::DeclarationNode(string identifier, ExpressionNode* expr, PrimaryType type) : StatementNode(NodeType::DECLARATION)
 {
     this->identifier = identifier;
     this->expr = expr;
@@ -86,6 +99,7 @@ string DeclarationNode::printCPlusCode(){
 
 // Expression Node -------------------------------------------------
 ExpressionNode::ExpressionNode() : ASTNode(NodeType::EXPRESSION) {}
+ExpressionNode::ExpressionNode(NodeType type) : ASTNode(type) {}
 ExpressionNode::~ExpressionNode() {}
 string ExpressionNode::printCPlusCode() { return ""; }
 
