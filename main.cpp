@@ -24,7 +24,8 @@ std::string readCodeFile(const std::string& path) {
 }
 
 int main() {
-    std::string text = readCodeFile("./example.exp");
+    std::string inputFile = "./example.exp";
+    std::string text = readCodeFile(inputFile);
     Tokenizer* tokenizer = new Tokenizer();
     Parser* parser = new Parser();
 
@@ -32,9 +33,28 @@ int main() {
     ASTNode* head = parser->tokenToAST(tokens);
     cout<<endl;
     cout<<head->printTree();
-    for (ASTNode* child: head->getChildren())
-    {
-        cout<<child->printCPlusCode();
+    // Build output filename by replacing extension with .cpp
+    std::string outputFile = inputFile;
+    size_t pos = outputFile.find_last_of('.');
+    if (pos != std::string::npos) {
+        outputFile = outputFile.substr(0, pos) + ".cpp";
+    } else {
+        outputFile += ".cpp"; // fallback if no extension
     }
+
+    // Open file for writing
+    ofstream outFile(outputFile);
+    if (!outFile.is_open()) {
+        cerr << "Error: could not open output file " << outputFile << endl;
+        return 1;
+    }
+
+    // Write C++ code generated from AST
+    for (ASTNode* child : head->getChildren()) {
+        outFile << child->printCPlusCode() << "\n";
+    }
+
+    outFile.close();
+    return 0;
     
 }
