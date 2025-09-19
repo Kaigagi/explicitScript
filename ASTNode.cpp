@@ -103,7 +103,15 @@ DeclarationNode::DeclarationNode(string identifier, ExpressionNode* expr, Primar
 }
 
 string DeclarationNode::printCPlusCode(){
-    return this->expr->printCPlusCode();
+    switch (type)
+    {
+    case PrimaryType::NUMB:
+        return "int " + identifier + " = " + expr->printCPlusCode() + ";\n";
+        break;
+    
+    default:
+        break;
+    }
 }
 
 // Expression Node -------------------------------------------------

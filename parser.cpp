@@ -84,6 +84,7 @@ EqualityExpressionNode *Parser::parseEqualExpression(vector<Token*> &tokens){
             eqExpr->signOrder.push_back(TokenType::EQUAL);
         } else if (match(tokens, TokenType::NOEQUAL)) {
             eqExpr->addChild(parseRelationalExpression(tokens));
+            eqExpr->signOrder.push_back(TokenType::NOEQUAL);
         } else {
             break;
         }
@@ -95,40 +96,57 @@ EqualityExpressionNode *Parser::parseEqualExpression(vector<Token*> &tokens){
     return eqExpr;
 }
 
-RelationalExpressionNode *Parser::parseRelationalExpression(vector<Token*> &tokens){
+RelationalExpressionNode *Parser::parseRelationalExpression(vector<Token*> &tokens) {
     RelationalExpressionNode* relatExpr = new RelationalExpressionNode();
     relatExpr->addChild(parseAdditiveExpression(tokens));
-    while (true)
-    {
-        if (match(tokens, TokenType::LESS) || match(tokens, TokenType::GREATER)
-            || match(tokens, TokenType::EQLESS) || match(tokens, TokenType::EQGREATER))
-        {
+
+    while (true) {
+        if (match(tokens, TokenType::LESS)) {
+            relatExpr->signOrder.push_back(TokenType::LESS);
             relatExpr->addChild(parseAdditiveExpression(tokens));
-        } else {
+        }
+        else if (match(tokens, TokenType::GREATER)) {
+            relatExpr->signOrder.push_back(TokenType::GREATER);
+            relatExpr->addChild(parseAdditiveExpression(tokens));
+        }
+        else if (match(tokens, TokenType::EQLESS)) {
+            relatExpr->signOrder.push_back(TokenType::EQLESS);
+            relatExpr->addChild(parseAdditiveExpression(tokens));
+        }
+        else if (match(tokens, TokenType::EQGREATER)) {
+            relatExpr->signOrder.push_back(TokenType::EQGREATER);
+            relatExpr->addChild(parseAdditiveExpression(tokens));
+        }
+        else {
             break;
         }
     }
-    if (relatExpr->GetChlldCount() == 0)
-    {
+
+    if (relatExpr->GetChlldCount() == 0) {
         return nullptr;
     }
     return relatExpr;
 }
 
-AdditiveExpressionNode *Parser::parseAdditiveExpression(vector<Token*> &tokens){
+AdditiveExpressionNode *Parser::parseAdditiveExpression(vector<Token*> &tokens) {
     AdditiveExpressionNode* addExpr = new AdditiveExpressionNode();
     addExpr->addChild(parseMultiExpression(tokens));
-    while (true)
-    {
-        if (match(tokens, TokenType::PLUS) || match(tokens, TokenType::MINUS))
-        {
+
+    while (true) {
+        if (match(tokens, TokenType::PLUS)) {
+            addExpr->signOrder.push_back(TokenType::PLUS);
             addExpr->addChild(parseMultiExpression(tokens));
-        } else {
+        }
+        else if (match(tokens, TokenType::MINUS)) {
+            addExpr->signOrder.push_back(TokenType::MINUS);
+            addExpr->addChild(parseMultiExpression(tokens));
+        }
+        else {
             break;
         }
     }
-    if (addExpr->GetChlldCount() == 0)
-    {
+
+    if (addExpr->GetChlldCount() == 0) {
         return nullptr;
     }
     return addExpr;

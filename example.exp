@@ -1,1 +1,4 @@
 declare x  = 5 * 3 * 2 as number
+declare x  = 5 and 2 as number
+declare x  = 5 or 2 as number
+declare x  = 5 >= 3 as number
