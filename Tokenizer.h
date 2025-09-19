@@ -43,6 +43,7 @@ public:
     string tokenTypeToString();
     TokenType getType();
     string getValue();
+    string tokenTypeToLexeme();
 };
 
 class Tokenizer

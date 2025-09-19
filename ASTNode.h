@@ -48,10 +48,13 @@ class ExpressionNode : public ASTNode
 private:
 
 public:
+    vector<TokenType> signOrder;
     ExpressionNode();
     ExpressionNode(NodeType type);
     ~ExpressionNode() override;
     string printCPlusCode() override;
+    string printMultipleTermExpression(string sign);
+    string printMultiTermWithSignOrder();
 };
 
 //Its children are the terms in an or expression

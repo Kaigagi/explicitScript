@@ -176,3 +176,24 @@ vector<Token *> Tokenizer::tokenize(string input)
     printTokens(tokens);
     return tokens;
 }
+
+std::string Token::tokenTypeToLexeme()
+{
+    switch (type)
+    {
+        case TokenType::AND:           return "&&";
+        case TokenType::OR:            return "||";
+        case TokenType::LESS:          return "<";
+        case TokenType::GREATER:       return ">";
+        case TokenType::EQLESS:        return "<=";
+        case TokenType::EQGREATER:     return ">=";
+        case TokenType::NOEQUAL:       return "!=";
+        case TokenType::PLUS:          return "+";
+        case TokenType::MINUS:         return "-";
+        case TokenType::MULTI:         return "*";
+        case TokenType::DIVID:         return "/";
+        case TokenType::EXCLAMATION:   return "!";
+        case TokenType::NEWLINE:       return "\\n";
+        default:                       return "<?>"; // unknown token
+    }
+}

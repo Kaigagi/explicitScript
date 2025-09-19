@@ -78,8 +78,11 @@ EqualityExpressionNode *Parser::parseEqualExpression(vector<Token*> &tokens){
     eqExpr->addChild(parseRelationalExpression(tokens));
     while (true)
     {
-        if (match(tokens, TokenType::EQUAL) || match(tokens, TokenType::NOEQUAL))
+        if (match(tokens, TokenType::EQUAL))
         {
+            eqExpr->addChild(parseRelationalExpression(tokens));
+            eqExpr->signOrder.push_back(TokenType::EQUAL);
+        } else if (match(tokens, TokenType::NOEQUAL)) {
             eqExpr->addChild(parseRelationalExpression(tokens));
         } else {
             break;
@@ -136,8 +139,12 @@ MultiplicativeExpressionNode *Parser::parseMultiExpression(vector<Token*> &token
     multiExpr->addChild(parseUnaryExpression(tokens));
     while (true)
     {
-        if (match(tokens, TokenType::MULTI) || match(tokens, TokenType::DIVID))
+        if (match(tokens, TokenType::MULTI))
         {
+            multiExpr->signOrder.push_back(TokenType::MULTI);
+            multiExpr->addChild(parseUnaryExpression(tokens));
+        } else if (match(tokens, TokenType::DIVID)) {
+            multiExpr->signOrder.push_back(TokenType::DIVID);
             multiExpr->addChild(parseUnaryExpression(tokens));
         } else {
             break;
