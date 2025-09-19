@@ -1,2 +1,2 @@
-declare x  = 5 as number
+declare x  = 5 * 3 as number
 x = 5 * 4 + 8 - 7 / 9 

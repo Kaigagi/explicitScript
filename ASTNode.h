@@ -2,13 +2,22 @@
 
 #include <iostream>
 #include <vector>
+#include "Tokenizer.h"
 using namespace std;
 
-enum class NodeType{
+enum class NodeType {
     PROGRAM,
     STATEMENT,
     DECLARATION,
-    EXPRESSION
+    EXPRESSION,
+    OREXPRESSION,
+    ANDEXPRESSION,
+    EQUALEXPRESSION,
+    RELATIONALEXPRESSION,
+    ADDITIVEEXPRESSION,
+    MULTIPLICATIVEEXPRESSION,
+    UNARYEXPRESSION,
+    PRIMARYEXPRESSION
 };
 
 enum class PrimaryType{
@@ -110,9 +119,10 @@ public:
 class UnaryExpressionNode : public ExpressionNode
 {
 private:
-
+    TokenType unarySign;
 public:
     UnaryExpressionNode();
+    UnaryExpressionNode(TokenType unarySign);
     ~UnaryExpressionNode() override;
     string printCPlusCode() override;
 };

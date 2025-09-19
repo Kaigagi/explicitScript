@@ -1,5 +1,6 @@
 #include "ASTNode.h"
 #include <sstream>
+#include "Tokenizer.h"
 using namespace std;
 
 ASTNode::ASTNode(NodeType type)
@@ -32,11 +33,19 @@ vector<ASTNode*> ASTNode::getChildren(){
 
 string ASTNode::nodeTypeToString() {
     switch (this->type) {
-        case NodeType::PROGRAM:     return "PROGRAM";
-        case NodeType::STATEMENT:   return "STATEMENT";
-        case NodeType::DECLARATION: return "DECLARATION";
-        case NodeType::EXPRESSION:  return "EXPRESSION";
-        default:                    return "UNKNOWN";
+        case NodeType::PROGRAM:                 return "PROGRAM";
+        case NodeType::STATEMENT:               return "STATEMENT";
+        case NodeType::DECLARATION:             return "DECLARATION";
+        case NodeType::EXPRESSION:              return "EXPRESSION";
+        case NodeType::OREXPRESSION:            return "OREXPRESSION";
+        case NodeType::ANDEXPRESSION:           return "ANDEXPRESSION";
+        case NodeType::EQUALEXPRESSION:         return "EQUALEXPRESSION";
+        case NodeType::RELATIONALEXPRESSION:    return "RELATIONALEXPRESSION";
+        case NodeType::ADDITIVEEXPRESSION:      return "ADDITIVEEXPRESSION";
+        case NodeType::MULTIPLICATIVEEXPRESSION:return "MULTIPLICATIVEEXPRESSION";
+        case NodeType::UNARYEXPRESSION:         return "UNARYEXPRESSION";
+        case NodeType::PRIMARYEXPRESSION:       return "PRIMARYEXPRESSION";
+        default:                                return "UNKNOWN";
     }
 }
 
@@ -104,39 +113,50 @@ ExpressionNode::~ExpressionNode() {}
 string ExpressionNode::printCPlusCode() { return ""; }
 
 // OrExpression Node -----------------------------------------------
-OrExpressionNode::OrExpressionNode() : ExpressionNode() {}
+OrExpressionNode::OrExpressionNode() : ExpressionNode(NodeType::OREXPRESSION) {}
 OrExpressionNode::~OrExpressionNode() {}
 string OrExpressionNode::printCPlusCode() { return ""; }
 
 // AndExpression Node ----------------------------------------------
-AndExpressionNode::AndExpressionNode() : ExpressionNode() {}
+AndExpressionNode::AndExpressionNode() : ExpressionNode(NodeType::ANDEXPRESSION) {}
 AndExpressionNode::~AndExpressionNode() {}
 string AndExpressionNode::printCPlusCode() { return ""; }
 
 // EqualityExpression Node -----------------------------------------
-EqualityExpressionNode::EqualityExpressionNode() : ExpressionNode() {}
+EqualityExpressionNode::EqualityExpressionNode() : ExpressionNode(NodeType::EQUALEXPRESSION) {}
 EqualityExpressionNode::~EqualityExpressionNode() {}
 string EqualityExpressionNode::printCPlusCode() { return ""; }
 
 // RelationalExpression Node ---------------------------------------
-RelationalExpressionNode::RelationalExpressionNode() : ExpressionNode() {}
+RelationalExpressionNode::RelationalExpressionNode() : ExpressionNode(NodeType::RELATIONALEXPRESSION) {}
 RelationalExpressionNode::~RelationalExpressionNode() {}
 string RelationalExpressionNode::printCPlusCode() { return ""; }
 
 // AdditiveExpression Node -----------------------------------------
-AdditiveExpressionNode::AdditiveExpressionNode() : ExpressionNode() {}
+AdditiveExpressionNode::AdditiveExpressionNode() : ExpressionNode(NodeType::ADDITIVEEXPRESSION) {}
 AdditiveExpressionNode::~AdditiveExpressionNode() {}
 string AdditiveExpressionNode::printCPlusCode() { return ""; }
 
 // MultiplicativeExpression Node -----------------------------------
-MultiplicativeExpressionNode::MultiplicativeExpressionNode() : ExpressionNode() {}
+MultiplicativeExpressionNode::MultiplicativeExpressionNode() : ExpressionNode(NodeType::MULTIPLICATIVEEXPRESSION) {}
 MultiplicativeExpressionNode::~MultiplicativeExpressionNode() {}
 string MultiplicativeExpressionNode::printCPlusCode() { return ""; }
 
 // UnaryExpression Node --------------------------------------------
-UnaryExpressionNode::UnaryExpressionNode() : ExpressionNode() {}
+UnaryExpressionNode::UnaryExpressionNode(TokenType unarySign) 
+    : ExpressionNode(NodeType::UNARYEXPRESSION), unarySign(unarySign) {}
+
+UnaryExpressionNode::UnaryExpressionNode() 
+    : ExpressionNode(NodeType::UNARYEXPRESSION) {}
+
 UnaryExpressionNode::~UnaryExpressionNode() {}
-string UnaryExpressionNode::printCPlusCode() { return ""; }
+
+string UnaryExpressionNode::printCPlusCode() {
+    for (ASTNode* child : getChildren()) {
+        child->printCPlusCode();
+    }
+    return "";
+}
 
 
 // Primary Node -----------------------------------------------------
