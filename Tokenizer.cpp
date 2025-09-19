@@ -29,6 +29,7 @@ std::string Token::tokenTypeToString()
         case TokenType::AS:            return "AS";
         case TokenType::TYPE:          return "TYPE";
         case TokenType::STRING:        return "STRING";
+        case TokenType::TSTRING:        return "TSTRING";
         case TokenType::EQUAL:         return "EQUAL";
         case TokenType::IDENTIFIER:    return "IDENTIFIER";
         case TokenType::TNUMBER:       return "TNUMBER";

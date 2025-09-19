@@ -1,8 +1,5 @@
-int x = 5 * 3 * 2;
+#include <iostream>
+using namespace std;
 
-int x = 5 && 2;
-
-int x = 5 || 2;
-
-int x = 5 >= 3;
+string y = "String";
 

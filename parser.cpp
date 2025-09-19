@@ -213,10 +213,12 @@ PrimaryType Parser::matchPrimaryType(vector<Token *> &tokens){
     if (match(tokens, TokenType::TNUMBER))
     {
         return PrimaryType::NUMB;
+    } else if (match(tokens, TokenType::TSTRING))
+    {
+        return PrimaryType::STRING;
     } else {
         return PrimaryType::UNKNOWN;
     }
-    
 }
 
 DeclarationNode *Parser::parseDeclaration(vector<Token *> &tokens)
@@ -241,7 +243,7 @@ DeclarationNode *Parser::parseDeclaration(vector<Token *> &tokens)
     {
         return nullptr;
     }
-    return new DeclarationNode(identifier, expr, PrimaryType::NUMB);
+    return new DeclarationNode(identifier, expr, type);
 }
 
 StatementNode *Parser::parseStatement(vector<Token *> &tokens)
@@ -324,6 +326,10 @@ void Parser::generateCplusCode(string path){
         cerr << "Error: could not open output file " << outputFile << endl;
         return;
     }
+
+    //Add basic library
+    outFile << "#include <iostream>\n";
+    outFile << "using namespace std;\n\n";
 
     // Write C++ code generated from AST
     for (ASTNode* child : head->getChildren()) {

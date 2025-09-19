@@ -108,7 +108,9 @@ string DeclarationNode::printCPlusCode(){
     case PrimaryType::NUMB:
         return "int " + identifier + " = " + expr->printCPlusCode() + ";\n";
         break;
-    
+    case PrimaryType::STRING:
+        return "string " + identifier + " = " + expr->printCPlusCode() + ";\n";
+        break;
     default:
         break;
     }
