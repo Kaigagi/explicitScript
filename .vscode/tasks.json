@@ -12,7 +12,9 @@
                 "main.cpp",
                 "Tokenizer.cpp",
                 "ASTNode.cpp",
-                "Parser.cpp"
+                "Parser.cpp",
+                "ExpressionNode.cpp",
+                "StatementNode.cpp"
             ],
             "options": {
                 "cwd": "${fileDirname}"

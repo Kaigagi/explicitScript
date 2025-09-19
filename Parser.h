@@ -2,6 +2,8 @@
 
 #include "ASTNode.h"
 #include "Tokenizer.h"
+#include "ExpressionNode.h"
+#include "StatementNode.h"
 #include <vector>
 
 //parser to parse texts into AST tree

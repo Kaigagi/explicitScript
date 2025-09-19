@@ -1,41 +1,45 @@
-#include <iostream>
-#include <vector>
-#include "ExpressionNode.h"
-using namespace std;
+#include "StatementNode.h"
 
-class StatementNode
-{
-private:
-    /* data */
-public:
-    StatementNode(/* args */);
-    ~StatementNode();
-};
-
-StatementNode::StatementNode(/* args */)
-{
-}
-
-StatementNode::~StatementNode()
-{
-}
-
-class DeclarationNode : public StatementNode
-{
-private:
-    string identifier;
-    ExpressionNode expr;
-public:
-    DeclarationNode(/* args */);
-    ~DeclarationNode();
-};
-
-DeclarationNode::DeclarationNode(/* args */)
-{
+// Statement Node ------------------------------------------------
+StatementNode::StatementNode(NodeType type): ASTNode(type){
 
 }
 
-DeclarationNode::~DeclarationNode()
+StatementNode::~StatementNode(){
+
+}
+
+string StatementNode::printCPlusCode(){
+    return "";
+}
+
+// If Statement Node ------------------------------------------------
+
+// Declaration Node ------------------------------------------------
+DeclarationNode::~DeclarationNode() {
+    // cleanup if needed
+}
+
+DeclarationNode::DeclarationNode(string identifier, ExpressionNode* expr, PrimaryType type) : StatementNode(NodeType::DECLARATION)
 {
+    this->identifier = identifier;
+    this->expr = expr;
+    this->type = type;
+
+    this->addChild(expr);
+}
+
+string DeclarationNode::printCPlusCode(){
+    switch (type)
+    {
+    case PrimaryType::NUMB:
+        return "int " + identifier + " = " + expr->printCPlusCode() + ";\n";
+        break;
+    case PrimaryType::STRING:
+        return "string " + identifier + " = " + expr->printCPlusCode() + ";\n";
+        break;
+    default:
+        break;
+    }
 }
 

@@ -1,5 +1,6 @@
 #include "Parser.h"
 #include "Tokenizer.h"
+#include "ExpressionNode.h"
 #include <sstream>
 #include <string>
 #include <fstream>
