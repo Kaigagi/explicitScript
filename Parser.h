@@ -27,4 +27,6 @@ public:
     PrimaryNode* parsePrimary(vector<Token*> &tokens);
     PrimaryType matchPrimaryType(vector<Token*> &tokens);
     ASTNode* tokenToAST(vector<Token*> tokens);
+
+    static void generateCplusCode(string path);
 };
