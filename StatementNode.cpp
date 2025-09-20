@@ -14,6 +14,23 @@ string StatementNode::printCPlusCode(){
 }
 
 // If Statement Node ------------------------------------------------
+IfNode::~IfNode() {
+    // cleanup if needed
+}
+
+IfNode::IfNode(ExpressionNode* condition) : StatementNode(NodeType::IF)
+{
+    this->condition = condition;
+}
+
+string IfNode::printCPlusCode(){
+    string result = "";
+    result += "if( "+ condition->printCPlusCode() +" ){\n";
+    for(ASTNode* child: getChildren()){
+        result += child->printCPlusCode();
+    }
+    result += "}\n";
+}
 
 // Declaration Node ------------------------------------------------
 DeclarationNode::~DeclarationNode() {
@@ -43,3 +60,33 @@ string DeclarationNode::printCPlusCode(){
     }
 }
 
+// Assignment Statement Node ---------------------------------------------
+AssignmentNode::~AssignmentNode() {
+    // cleanup if needed
+}
+
+AssignmentNode::AssignmentNode(string identifier, ExpressionNode* expr) : StatementNode(NodeType::ASSIGNMENT)
+{
+    this->identifier = identifier;
+    this->expr = expr;
+
+    this->addChild(expr);
+}
+
+string DeclarationNode::printCPlusCode(){
+    return identifier + " = " + expr->printCPlusCode() + ";\n";
+}
+
+// Print Statement Node --------------------------------------------------
+PrintNode::~PrintNode() {
+    // cleanup if needed
+}
+
+PrintNode::PrintNode(string msg) : StatementNode(NodeType::PRINT)
+{
+    this->msg = msg;
+}
+
+string PrintNode::printCPlusCode(){
+    return "cout<< "+this->msg;
+}

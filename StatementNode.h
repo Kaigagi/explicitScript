@@ -36,3 +36,24 @@ public:
     ~IfNode() override;
     string printCPlusCode() override;
 };
+
+class AssignmentNode : public StatementNode
+{
+private:
+    string identifier;
+    ExpressionNode* expr;
+public:
+    AssignmentNode(string identifier, ExpressionNode* expr);
+    ~AssignmentNode() override;
+    string printCPlusCode() override;
+};
+
+class PrintNode : public StatementNode
+{
+private:
+    string msg;
+public:
+    PrintNode(string msg);
+    ~PrintNode() override;
+    string printCPlusCode() override;
+};
