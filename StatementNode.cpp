@@ -89,5 +89,5 @@ PrintNode::PrintNode(string msg) : StatementNode(NodeType::PRINT)
 }
 
 string PrintNode::printCPlusCode(){
-    return "cout<< "+this->msg;
+    return "cout<< "+this->msg +";\n";
 }

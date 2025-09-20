@@ -295,11 +295,31 @@ IfNode* Parser::parseIf(vector<Token*> &tokens){
     return ifnode;
 }
 
-AssignmentNode* parseAssignment(vector<Token*> &tokens){
-    return nullptr;
+AssignmentNode* Parser::parseAssignment(vector<Token*> &tokens){
+    string identifier;
+    string value;
+    ExpressionNode* expr = new ExpressionNode;
+
+    if (!match(tokens, TokenType::IDENTIFIER, &identifier))
+        return nullptr;
+    if (!match(tokens, TokenType::EQUAL))
+        return nullptr;
+    // TODO: Not only number
+    expr = parseExpression(tokens);
+    return new AssignmentNode(identifier, expr);
 }
-PrintNode* parsePrint(vector<Token*> &tokens){
-    return nullptr;
+
+PrintNode* Parser::parsePrint(vector<Token*> &tokens){
+    string value;
+    if (!match(tokens, TokenType::PRINT))
+    {
+        return nullptr;
+    }
+    if (!match(tokens, TokenType::STRING, &value))
+    {
+        return nullptr;
+    }
+    return new PrintNode(value);
 }
 
 StatementNode *Parser::parseStatement(vector<Token *> &tokens)
@@ -314,6 +334,16 @@ StatementNode *Parser::parseStatement(vector<Token *> &tokens)
     case TokenType::IF:
     {
         IfNode *node = parseIf(tokens);
+        return node;
+    }
+    case TokenType::IDENTIFIER:
+    {
+        AssignmentNode* node = parseAssignment(tokens);
+        return node;
+    }
+    case TokenType::PRINT:
+    {
+        PrintNode* node = parsePrint(tokens);
         return node;
     }
 
