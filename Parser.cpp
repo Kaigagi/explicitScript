@@ -247,6 +247,56 @@ DeclarationNode *Parser::parseDeclaration(vector<Token *> &tokens)
     return new DeclarationNode(identifier, expr, type);
 }
 
+IfNode* Parser::parseIf(vector<Token*> &tokens){
+    ExpressionNode* condition = new ExpressionNode;
+    if (!match(tokens, TokenType::IF))
+    {
+        return nullptr;
+    }
+    condition = parseExpression(tokens);
+    if (!match(tokens, TokenType::DO))
+    {
+        return nullptr;
+    }
+    if (!match(tokens, TokenType::LCURBRACE))
+    {
+        return nullptr;
+    }
+    if (!match(tokens, TokenType::NEWLINE))
+    {
+        return nullptr;
+    }
+
+    IfNode* ifnode = new IfNode(condition);
+    while (tokens.size() > 0)
+    {
+        StatementNode* statement = parseStatement(tokens);
+        if (statement == nullptr)
+        {
+            break;;
+        } else {
+            ifnode->addChild(statement);
+        }
+        //Require new line to start new statement
+        if (!match(tokens, TokenType::NEWLINE))
+        {
+            break;
+        }
+    }
+    if (!match(tokens, TokenType::RCURBRACE))
+    {
+        return nullptr;
+    }
+    
+    if (ifnode->getChildren().size() < 1)
+    {
+        return nullptr;
+    }
+    return ifnode;
+}
+AssignmentNode* parseAssignment(vector<Token*> &tokens);
+PrintNode* parsePrint(vector<Token*> &tokens);
+
 StatementNode *Parser::parseStatement(vector<Token *> &tokens)
 {
     switch (tokens[0]->getType())

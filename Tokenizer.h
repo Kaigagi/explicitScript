@@ -28,7 +28,13 @@ enum class TokenType{
     MINUS,
     MULTI,
     DIVID,
-    EXCLAMATION
+    EXCLAMATION,
+    //Phase 2 - If, Assignment and Print
+    IF,
+    DO,
+    LCURBRACE,
+    RCURBRACE,
+    PRINT
 };
 
 //Token is similar to a linked list for unlimited size 

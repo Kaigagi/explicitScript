@@ -163,7 +163,27 @@ vector<Token *> Tokenizer::tokenize(string input)
         else if (this->isString(word))
         {
             tokens.push_back(new Token(TokenType::STRING, word));
-        } 
+        }
+        else if (word == "if")
+        {
+            tokens.push_back(new Token(TokenType::IF));
+        }
+        else if (word == "do")
+        {
+            tokens.push_back(new Token(TokenType::DO));
+        }
+        else if (word == "{")
+        {
+            tokens.push_back(new Token(TokenType::LCURBRACE));
+        }
+        else if (word == "}")
+        {
+            tokens.push_back(new Token(TokenType::RCURBRACE));
+        }
+        else if (word == "print")
+        {
+            tokens.push_back(new Token(TokenType::PRINT));
+        }
         else if (word == "\\n") 
         {
             tokens.push_back(new Token(TokenType::NEWLINE));
