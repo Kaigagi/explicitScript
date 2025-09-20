@@ -30,6 +30,7 @@ string IfNode::printCPlusCode(){
         result += child->printCPlusCode();
     }
     result += "}\n";
+    return result;
 }
 
 // Declaration Node ------------------------------------------------
@@ -56,7 +57,7 @@ string DeclarationNode::printCPlusCode(){
         return "string " + identifier + " = " + expr->printCPlusCode() + ";\n";
         break;
     default:
-        break;
+        return "";
     }
 }
 
@@ -73,7 +74,7 @@ AssignmentNode::AssignmentNode(string identifier, ExpressionNode* expr) : Statem
     this->addChild(expr);
 }
 
-string DeclarationNode::printCPlusCode(){
+string AssignmentNode::printCPlusCode(){
     return identifier + " = " + expr->printCPlusCode() + ";\n";
 }
 

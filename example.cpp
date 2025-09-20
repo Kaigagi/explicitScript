@@ -1,5 +1,10 @@
 #include <iostream>
 using namespace std;
 
-string y = "String";
+int main() {
+    if( 5 < 3 ){
+int x = 2;
+}
 
+    return 0;
+}

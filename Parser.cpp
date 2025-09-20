@@ -294,8 +294,13 @@ IfNode* Parser::parseIf(vector<Token*> &tokens){
     }
     return ifnode;
 }
-AssignmentNode* parseAssignment(vector<Token*> &tokens);
-PrintNode* parsePrint(vector<Token*> &tokens);
+
+AssignmentNode* parseAssignment(vector<Token*> &tokens){
+    return nullptr;
+}
+PrintNode* parsePrint(vector<Token*> &tokens){
+    return nullptr;
+}
 
 StatementNode *Parser::parseStatement(vector<Token *> &tokens)
 {
@@ -304,6 +309,11 @@ StatementNode *Parser::parseStatement(vector<Token *> &tokens)
     case TokenType::DECLARE:
     {
         DeclarationNode *node = parseDeclaration(tokens);
+        return node;
+    }
+    case TokenType::IF:
+    {
+        IfNode *node = parseIf(tokens);
         return node;
     }
 
@@ -352,7 +362,7 @@ std::string readCodeFile(const std::string& path) {
     return buffer.str();
 }
 
-void Parser::generateCplusCode(string path){
+void Parser::generateCplusCode(string path) {
     std::string inputFile = path;
     std::string text = readCodeFile(inputFile);
     Tokenizer* tokenizer = new Tokenizer();
@@ -360,8 +370,9 @@ void Parser::generateCplusCode(string path){
 
     vector<Token *> tokens = tokenizer->tokenize(text);
     ASTNode* head = parser->tokenToAST(tokens);
-    cout<<endl;
-    cout<<head->printTree();
+    cout << endl;
+    cout << head->printTree();
+
     // Build output filename by replacing extension with .cpp
     std::string outputFile = inputFile;
     size_t pos = outputFile.find_last_of('.');
@@ -378,14 +389,21 @@ void Parser::generateCplusCode(string path){
         return;
     }
 
-    //Add basic library
+    // Add basic library
     outFile << "#include <iostream>\n";
     outFile << "using namespace std;\n\n";
 
-    // Write C++ code generated from AST
+    //Add template main function
+    outFile << "int main() {\n";
+
+    // Write C++ code generated from AST inside main
     for (ASTNode* child : head->getChildren()) {
-        outFile << child->printCPlusCode() << "\n";
+        outFile << "    " << child->printCPlusCode() << "\n";
     }
+
+    //Close main function
+    outFile << "    return 0;\n";
+    outFile << "}\n";
 
     outFile.close();
 }
