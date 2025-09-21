@@ -29,11 +29,12 @@ std::string Token::tokenTypeToString()
         case TokenType::AS:            return "AS";
         case TokenType::TYPE:          return "TYPE";
         case TokenType::STRING:        return "STRING";
-        case TokenType::TSTRING:        return "TSTRING";
+        case TokenType::TSTRING:       return "TSTRING";
         case TokenType::EQUAL:         return "EQUAL";
         case TokenType::IDENTIFIER:    return "IDENTIFIER";
         case TokenType::TNUMBER:       return "TNUMBER";
         case TokenType::NUMBER:        return "NUMBER";
+        case TokenType::NEWLINE:       return "NEWLINE"; 
         case TokenType::AND:           return "AND";
         case TokenType::OR:            return "OR";
         case TokenType::LESS:          return "LESS";
@@ -46,10 +47,16 @@ std::string Token::tokenTypeToString()
         case TokenType::MULTI:         return "MULTI";
         case TokenType::DIVID:         return "DIVID";
         case TokenType::EXCLAMATION:   return "EXCLAMATION";
-        case TokenType::NEWLINE:       return "NEWLINE"; 
-        default:                        return "UNKNOWN";
+        case TokenType::IF:            return "IF";
+        case TokenType::DO:            return "DO";
+        case TokenType::LCURBRACE:     return "LCURBRACE";
+        case TokenType::RCURBRACE:     return "RCURBRACE";
+        case TokenType::PRINT:         return "PRINT";
+        case TokenType::DOUBLEEQUAL:   return "DOUBLEEQUAL";
+        default:                       return "UNKNOWN";
     }
 }
+
 
 // Tokenizer functions  ---------------------------------------------------------------
 
@@ -137,6 +144,10 @@ vector<Token *> Tokenizer::tokenize(string input)
         {
             tokens.push_back(new Token(TokenType::NOEQUAL));
         }
+        else if (word == "==")
+        {
+            tokens.push_back(new Token(TokenType::DOUBLEEQUAL));
+        }
         else if (word == "!")
         {
             tokens.push_back(new Token(TokenType::EXCLAMATION));
@@ -209,6 +220,7 @@ std::string Token::tokenTypeToLexeme()
         case TokenType::EQLESS:        return "<=";
         case TokenType::EQGREATER:     return ">=";
         case TokenType::NOEQUAL:       return "!=";
+        case TokenType::DOUBLEEQUAL:   return "==";
         case TokenType::PLUS:          return "+";
         case TokenType::MINUS:         return "-";
         case TokenType::MULTI:         return "*";

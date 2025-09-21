@@ -82,10 +82,10 @@ EqualityExpressionNode *Parser::parseEqualExpression(vector<Token*> &tokens){
     eqExpr->addChild(parseRelationalExpression(tokens));
     while (true)
     {
-        if (match(tokens, TokenType::EQUAL))
+        if (match(tokens, TokenType::DOUBLEEQUAL))
         {
             eqExpr->addChild(parseRelationalExpression(tokens));
-            eqExpr->signOrder.push_back(TokenType::EQUAL);
+            eqExpr->signOrder.push_back(TokenType::DOUBLEEQUAL);
         } else if (match(tokens, TokenType::NOEQUAL)) {
             eqExpr->addChild(parseRelationalExpression(tokens));
             eqExpr->signOrder.push_back(TokenType::NOEQUAL);

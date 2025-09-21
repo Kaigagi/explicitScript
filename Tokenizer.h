@@ -34,7 +34,8 @@ enum class TokenType{
     DO,
     LCURBRACE,
     RCURBRACE,
-    PRINT
+    PRINT,
+    DOUBLEEQUAL
 };
 
 //Token is similar to a linked list for unlimited size 
