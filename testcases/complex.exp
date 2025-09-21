@@ -1,0 +1,5 @@
+declare x = 8 as number
+if x > 5 do {
+    x = 6
+    print "X is greater than 5"
+}

@@ -1,0 +1,2 @@
+declare x = 3 * 5 + 2 * 8 as number
+x = 3 + 5 / 4

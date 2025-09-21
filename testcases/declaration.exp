@@ -1,0 +1,2 @@
+declare x = 10 as number
+declare y = "String" as string
