@@ -202,7 +202,8 @@ UnaryExpressionNode *Parser::parseUnaryExpression(vector<Token*> &tokens){
 
 PrimaryNode *Parser::parsePrimary(vector<Token*> &tokens){
     string value;
-    if (match(tokens, TokenType::NUMBER, &value) || match(tokens, TokenType::STRING, &value))
+    if (match(tokens, TokenType::NUMBER, &value) || match(tokens, TokenType::STRING, &value) 
+    || match(tokens, TokenType::IDENTIFIER, &value))
     {
         return new PrimaryNode(value);
     } else {
