@@ -1,4 +1,4 @@
-declare x = 5
+declare x = 5 as number
 if x + 3 > 5 do {
-    print "Test Passed"
+    print "Test-Passed"
 }
