@@ -3,6 +3,9 @@
 #include "Tokenizer.h"
 #include "ASTNode.h"
 
+//base class for expression nodes
+//Each expression node has a printCPlusCode() function, which return a string represent their C++ code
+// printCPlusCode will be called recursively from the head of the AST Tree
 class ExpressionNode : public ASTNode
 {
 private:
@@ -39,6 +42,7 @@ public:
     string printCPlusCode() override;
 };
 
+//Its children are the terms in an equality expression
 class EqualityExpressionNode : public ExpressionNode
 {
 private:

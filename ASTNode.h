@@ -5,6 +5,7 @@
 #include "Tokenizer.h"
 using namespace std;
 
+//AST Node Types
 enum class NodeType {
     PROGRAM,
     STATEMENT,
@@ -30,6 +31,7 @@ enum class PrimaryType{
 };
 
 //Used to build an AST (Abstract Syntax Tree)
+//Store a vector containing pointers to its children AST Nodes
 class ASTNode
 {
 private:

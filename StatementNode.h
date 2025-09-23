@@ -5,6 +5,8 @@
 
 //------------------------------------------------------
 //Statement node
+//The statement node - the same as expression node but for the statement
+//Also have printCPlusCode
 class StatementNode : public ASTNode
 {
 private:

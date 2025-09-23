@@ -38,7 +38,6 @@ enum class TokenType{
     DOUBLEEQUAL
 };
 
-//Token is similar to a linked list for unlimited size 
 class Token
 {
 private:
@@ -53,14 +52,19 @@ public:
     string tokenTypeToLexeme();
 };
 
+//Used to turn raw text into tokens on the word basis for parser to process by removing whitespaces
 class Tokenizer
 {
 private:
     /* data */
 public:
+    //Tokenize - get the .exp content as input
     vector<Token*> tokenize(string input);
     void printTokens(vector<Token*> tokens);
+
+    //Check if the string number
     bool isNumb(string str);
+    //Check if the string is string with ""
     bool isString(const string &str);
 };
 
